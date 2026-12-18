@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishal | Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #edf2fa;
+      --surface: #ffffff;
+      --text: #17243a;
+      --muted: #485970;
+      --accent: #3155b7;
+      --tag: #e8eeff;
+      --border: #d5dfed;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #111827;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #b8c6d9;
+      --accent: #a5b8ff;
+      --tag: #303e60;
+      --border: #3b4a60;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    .profile {
+      width: min(100%, 480px);
+      perspective: 1400px;
+      animation: appear .65s ease both;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform .65s ease;
+    }
+    .card.flipped { transform: rotateY(180deg); }
+    .face {
+      grid-area: 1 / 1;
+      min-width: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgb(20 35 65 / 15%);
+    }
+    .front { transform: rotateY(0deg) translateZ(1px); }
+    .back { transform: rotateY(180deg) translateZ(1px); }
+    .banner {
+      height: 112px;
+      background: linear-gradient(120deg, #294293, #5989d8);
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .content { padding: 0 26px 26px; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin-top: -38px;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      background: var(--tag);
+      color: var(--accent);
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    h1 { margin: 10px 0 0; font-size: 2rem; line-height: 1.25; }
+    h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    p { margin: 0; }
+    .role, .details { color: var(--muted); }
+    section { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .skills li {
+      background: var(--tag);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .summary { padding: 24px 26px 26px; }
+    .summary p + p { margin-top: 14px; }
+    .profile, .face { touch-action: pan-y; }
+    .profile { -webkit-tap-highlight-color: transparent; }
+    .profile:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 24px;
+    }
+    .gesture-hint {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 420px) {
+      body { padding: 12px; }
+      .face { border-radius: 18px; }
+      .content { padding: 0 18px 18px; }
+      .summary { padding: 20px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .profile { animation: none; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile" tabindex="0" aria-label="Vishal's profile" aria-describedby="gesture-help">
+    <div class="card" id="card">
+      <div class="face front" id="front">
+        <div class="banner">
+          <button type="button" class="theme-toggle">Dark mode</button>
+          <button type="button" class="flip-toggle" aria-label="Show about me">About</button>
+        </div>
+        <div class="content">
+          <div class="avatar" aria-hidden="true">V</div>
+          <h1>Vishal</h1>
+          <p class="role">Former Software Developer Trainee @Intuitive.ai</p>
+          <section aria-labelledby="skills-title">
+            <h2 id="skills-title">Technical skills</h2>
+            <ul class="skills">
+              <li>JavaScript</li>
+              <li>React.js/React Native</li>
+              <li>Node.js</li>
+            </ul>
+          </section>
+          <section aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <p><strong>B.Tech Information Technology</strong></p>
+            <p>Manipal University Jaipur</p>
+            <p class="details">2022–2026 · CGPA 7.96/10</p>
+          </section>
+        </div>
+      </div>
+      <div class="face back" id="back" inert>
+        <div class="banner">
+          <button type="button" class="theme-toggle">Dark mode</button>
+          <button type="button" class="flip-toggle" aria-label="Show profile">Profile</button>
+        </div>
+        <div class="summary">
+          <h2>About me</h2>
+          <p>I am a 2026 B.Tech Information Technology graduate from Manipal University Jaipur, with a CGPA of 7.96 and a strong interest in software engineering, full-stack development, cloud computing and backend systems.</p>
+          <p>I have hands-on experience developing web and mobile applications, integrating cloud services, building REST APIs, working with databases and exploring automation techniques to improve software development workflows.</p>
+          <p>I am interested in software engineering opportunities involving full-stack development, backend engineering, cloud-native applications, distributed systems and scalable software architecture. I enjoy understanding how systems work internally, solving engineering problems and continuously improving my programming and software development skills.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const card = document.getElementById('card');
+    const front = document.getElementById('front');
+    const back = document.getElementById('back');
+    const themeButtons = document.querySelectorAll('.theme-toggle');
+    const flipButtons = document.querySelectorAll('.flip-toggle');
+    let flipped = false;
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      themeButtons.forEach(button => {
+        button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+      });
+    }
+
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('portfolio-theme'); } catch {}
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    setTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme);
+
+    themeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(theme);
+        try { localStorage.setItem('portfolio-theme', theme); } catch {}
+      });
+    });
+
+    const profile = document.querySelector('.profile');
+    let gesture = null;
+
+    function flipCard() {
+      flipped = !flipped;
+      const visibleFace = flipped ? back : front;
+      const hiddenFace = flipped ? front : back;
+      hiddenFace.inert = true;
+      visibleFace.inert = false;
+      card.classList.toggle('flipped', flipped);
+      profile.setAttribute('aria-label', flipped ? "Vishal's about me" : "Vishal's profile");
+      profile.focus({ preventScroll: true });
+    }
+
+    flipButtons.forEach(button => {
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        flipCard();
+      });
+    });
+
+    // Track on the window so a gesture can finish outside the card.
+    profile.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      try { profile.setPointerCapture(event.pointerId); } catch {}
+      if (event.pointerType === 'mouse') event.preventDefault();
+    });
+
+    window.addEventListener('pointerup', event => {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      gesture = null;
+      if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        flipCard();
+      }
+    });
+
+    window.addEventListener('pointercancel', () => { gesture = null; });
+    window.addEventListener('blur', () => { gesture = null; });
+    profile.addEventListener('dragstart', event => event.preventDefault());
+    profile.addEventListener('keydown', event => {
+      if (event.target !== profile || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      flipCard();
+    });
+  </script>
+</body>
+</html>
+
+
+
