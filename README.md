@@ -28,14 +28,6 @@ All page styles and scripts are embedded in `index.html`. No dependencies or bui
 2. Double-click `index.html` to open it in a browser.
 3. Use **About** or swipe horizontally to view the summary. Use **Profile** or swipe again to return.
 
-For local HTTP development, if Python is installed, run the following command from the project folder.
-
-```bash
-python -m http.server 8000
-```
-
-Then open [http://localhost:8000](http://localhost:8000).
-
 ## Controls
 
 | Action | Control |
